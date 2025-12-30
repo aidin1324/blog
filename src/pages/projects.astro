@@ -1,0 +1,86 @@
+---
+
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { i18n } from "../i18n/translation";
+import I18nKey from "../i18n/i18nKey";
+---
+
+<MainGridLayout title="Projects" description="My Portfolio">
+    <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+        <div class="card-base z-10 px-9 py-6 relative w-full">
+            
+            <h1 class="text-3xl font-bold mb-6 text-black/90 dark:text-white/90">My Projects</h1>
+            
+            <div class="flex space-x-4 mb-8 border-b border-black/10 dark:border-white/10 pb-2">
+                <button 
+                    id="tab-featured" 
+                    class="tab-btn active text-lg font-medium transition-colors hover:text-[var(--primary)] text-[var(--primary)] border-b-2 border-[var(--primary)] pb-2 -mb-2.5"
+                    onclick="switchTab('featured')"
+                >
+                    Featured Work
+                </button>
+                <button 
+                    id="tab-opensource" 
+                    class="tab-btn text-lg font-medium text-black/50 dark:text-white/50 transition-colors hover:text-[var(--primary)] pb-2 -mb-2.5 border-b-2 border-transparent"
+                    onclick="switchTab('opensource')"
+                >
+                    Open Source & Experiments
+                </button>
+            </div>
+
+            <div id="content-featured" class="tab-content fade-in">
+                <div class="flex flex-col items-center justify-center py-20 text-center">
+                    <div class="text-6xl mb-4">🚧</div>
+                    <h2 class="text-2xl font-bold text-black/90 dark:text-white/90">Coming Soon</h2>
+                    <p class="mt-2 text-neutral-500 dark:text-neutral-400">I'm currently compiling my best works. Stay tuned!</p>
+                </div>
+            </div>
+
+            <div id="content-opensource" class="tab-content hidden fade-in">
+                <div class="flex flex-col items-center justify-center py-20 text-center">
+                    <div class="text-6xl mb-4">🧪</div>
+                    <h2 class="text-2xl font-bold text-black/90 dark:text-white/90">Experiments Loading...</h2>
+                    <p class="mt-2 text-neutral-500 dark:text-neutral-400">GitHub repos and fun experiments will appear here.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</MainGridLayout>
+
+<script is:inline>
+    // Простая логика переключения табов
+    function switchTab(tabName) {
+        // Скрываем все контенты
+        document.querySelectorAll('.tab-content').forEach(el => {
+            el.classList.add('hidden');
+        });
+        
+        // Показываем нужный
+        const content = document.getElementById('content-' + tabName);
+        if (content) content.classList.remove('hidden');
+
+        // Обновляем стили кнопок
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            // Сбрасываем активные стили
+            btn.classList.remove('text-[var(--primary)]', 'border-[var(--primary)]');
+            btn.classList.add('text-black/50', 'dark:text-white/50', 'border-transparent');
+        });
+
+        // Ставим активный стиль нажатой кнопке
+        const activeBtn = document.getElementById('tab-' + tabName);
+        activeBtn.classList.remove('text-black/50', 'dark:text-white/50', 'border-transparent');
+        activeBtn.classList.add('text-[var(--primary)]', 'border-[var(--primary)]');
+    }
+</script>
+
+<style>
+    /* Анимация появления */
+    .fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
